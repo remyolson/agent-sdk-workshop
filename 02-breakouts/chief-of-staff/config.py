@@ -26,6 +26,7 @@ TOOL_CATEGORIES = [
     "schedule",     # calendar + email drafting — core for a CoS agent
     "knowledge",    # internal doc search
     "memory",       # remember the exec's preferences
+    "jira",         # issue tracking — the "add your own MCP" example
 ]
 
 SUBAGENTS = [

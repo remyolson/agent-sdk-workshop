@@ -1,0 +1,52 @@
+[
+  {
+    "key": "EXEC-101",
+    "summary": "Finalize Q1 priorities deck for board",
+    "status": "In Progress",
+    "assignee": "You",
+    "priority": "High",
+    "due": "2026-03-05",
+    "description": "Board meeting is March 6. Deck went out Monday but two board members sent pre-read questions that need to be addressed in the appendix. See 'board-pre-reads' doc.",
+    "updated": "2026-03-04"
+  },
+  {
+    "key": "EXEC-102",
+    "summary": "Ironvane deal — exec sponsor alignment",
+    "status": "Open",
+    "assignee": "You",
+    "priority": "High",
+    "due": "2026-03-05",
+    "description": "Intro call with Morgan Lee (CEO) and Jordan Kim (CTO) at 3pm today. They're evaluating us vs. two competitors. Need to land the exec sponsor relationship on this call.",
+    "updated": "2026-03-03"
+  },
+  {
+    "key": "EXEC-103",
+    "summary": "Review platform team headcount plan",
+    "status": "Open",
+    "assignee": "Sam Patel",
+    "priority": "Medium",
+    "due": "2026-03-10",
+    "description": "Sam wants sign-off on the revised headcount plan before the board meeting. He's asking for 4 additional heads in Q2. Need to understand the tradeoff vs. the Q1 priority stack-rank.",
+    "updated": "2026-03-04"
+  },
+  {
+    "key": "EXEC-98",
+    "summary": "Close the loop on Q4 board action items",
+    "status": "Done",
+    "assignee": "You",
+    "priority": "Medium",
+    "due": "2026-02-28",
+    "description": "Three open items from December board meeting. All closed as of Feb 28 — summary sent to board chair.",
+    "updated": "2026-02-28"
+  },
+  {
+    "key": "EXEC-104",
+    "summary": "Book Q2 offsite venue",
+    "status": "Open",
+    "assignee": "EA",
+    "priority": "Low",
+    "due": "2026-03-20",
+    "description": "Leadership offsite in April. EA is sourcing options. No action needed from exec yet.",
+    "updated": "2026-03-02"
+  }
+]

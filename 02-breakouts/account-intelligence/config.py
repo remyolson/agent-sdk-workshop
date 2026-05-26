@@ -24,6 +24,7 @@ TOOL_CATEGORIES = [
     "support",      # lookup_customer → account details, get_ticket → interaction history
     "knowledge",    # sales playbooks, churn signals, upsell triggers
     "memory",       # remember what you've learned about accounts across sessions
+    "ops",
 ]
 
 SUBAGENTS = [

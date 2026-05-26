@@ -619,6 +619,95 @@ memory_server = create_sdk_mcp_server(
 )
 
 
+# ══════════════════════════════════════════════════════════════════════════════
+# CATEGORY: jira
+# Issue tracking. Useful for chief-of-staff agents tracking commitments.
+#
+# This is the "how do I add my own MCP" example. Same three-step pattern
+# as every category above: @tool functions → create_sdk_mcp_server →
+# TOOL_CATALOG entry. The model sees the same tool contract whether the
+# body reads JSON (like here) or hits the real Jira REST API — swap the
+# implementation, keep the signature. See extend/connect-a-real-api.md.
+# ══════════════════════════════════════════════════════════════════════════════
+
+
+@tool(
+    "search_jira",
+    "Search Jira issues by keyword. Matches against summary and description. "
+    "Use this to find open work, check on commitments, or surface blockers.",
+    {"query": str},
+)
+async def search_jira(args: dict) -> dict:
+    issues = _load("jira.json")
+    if not issues:
+        return _text_result("No Jira data available.")
+
+    q = args.get("query", "").lower()
+    matches = [
+        i for i in issues
+        if q in i.get("summary", "").lower()
+        or q in i.get("description", "").lower()
+    ]
+    if not matches:
+        return _text_result(f"No issues matching '{q}'.")
+
+    lines = [f"Found {len(matches)} issue(s):"]
+    for i in matches:
+        lines.append(
+            f"  {i['key']} [{i['status']}] {i['summary']} "
+            f"— {i.get('assignee', 'unassigned')}, due {i.get('due', 'n/a')}"
+        )
+    return _text_result("\n".join(lines))
+
+
+@tool(
+    "get_jira_issue",
+    "Get full details on a specific Jira issue by key (e.g. EXEC-101).",
+    {"key": str},
+)
+async def get_jira_issue(args: dict) -> dict:
+    issues = _load("jira.json")
+    key = args.get("key", "").upper()
+    issue = next((i for i in issues if i.get("key") == key), None)
+    if not issue:
+        return _text_result(f"Issue {key} not found.")
+
+    return _text_result(
+        f"{issue['key']} — {issue['summary']}\n"
+        f"  Status:   {issue['status']}\n"
+        f"  Assignee: {issue.get('assignee', 'unassigned')}\n"
+        f"  Priority: {issue.get('priority', 'n/a')}\n"
+        f"  Due:      {issue.get('due', 'n/a')}\n"
+        f"  Updated:  {issue.get('updated', 'n/a')}\n\n"
+        f"  {issue.get('description', '')}"
+    )
+
+
+@tool(
+    "create_jira_issue",
+    "Create a new Jira issue. This does NOT actually create — it returns "
+    "what WOULD be created for review. Like draft_email, human approves first.",
+    {"summary": str, "description": str, "assignee": str, "priority": str},
+)
+async def create_jira_issue(args: dict) -> dict:
+    # Mock: show what would be created, don't persist. A real impl would
+    # POST to /rest/api/3/issue — see extend/connect-a-real-api.md.
+    return _text_result(
+        f"═══ JIRA ISSUE DRAFT (not created — awaiting approval) ═══\n"
+        f"Summary:  {args.get('summary', '')}\n"
+        f"Assignee: {args.get('assignee', 'unassigned')}\n"
+        f"Priority: {args.get('priority', 'Medium')}\n\n"
+        f"{args.get('description', '')}\n"
+        f"═══════════════════════════════════════════════════════════"
+    )
+
+
+jira_server = create_sdk_mcp_server(
+    name="jira", version="1.0.0",
+    tools=[search_jira, get_jira_issue, create_jira_issue],
+)
+
+
 def load_memory_context() -> str:
     """Used by agent_base.py to inject memories into the system prompt."""
     memories = _read_memory()
@@ -686,6 +775,14 @@ TOOL_CATALOG = {
         [
             "mcp__memory__save_memory",
             "mcp__memory__list_memories",
+        ],
+    ),
+    "jira": (
+        jira_server,
+        [
+            "mcp__jira__search_jira",
+            "mcp__jira__get_jira_issue",
+            "mcp__jira__create_jira_issue",
         ],
     ),
 }
